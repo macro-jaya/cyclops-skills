@@ -1,6 +1,6 @@
 # Browser Recipes (MCP desktop per platform)
 
-Pakai server MCP desktop yang ditugaskan untuk platform tersebut (satu platform satu server). Mapping default: Twitter → `desktop-200`, Instagram → `desktop-204`, TikTok → `desktop-205`, Facebook → `desktop-136`, YouTube → `desktop-137` (boleh ditukar/acak antar run asalkan tetap 1 platform = 1 server). Sesuaikan nama tool `desktop_136` di contoh menjadi server yang ditugaskan. Jangan campur dua platform di server yang sama dalam satu run.
+Pakai server MCP desktop sesuai mapping **TETAP** per platform: Twitter → `desktop-200`, Instagram → `desktop-204`, TikTok → `desktop-205`, Facebook → `desktop-136`, YouTube → `desktop-137` (jangan diacak/ditukar; satu platform satu server). Sesuaikan nama tool `desktop_136` di contoh menjadi server yang ditugaskan untuk platform tersebut. Jangan campur dua platform di server yang sama dalam satu run.
 
 Pakai `browser_navigate` ke `detail.profile_url`, lalu `browser_evaluate` dengan fungsi async berikut. Beri jeda **5 detik** antar akun. Kalau captcha/login muncul → STOP dan lapor sesuai SKILL.md.
 

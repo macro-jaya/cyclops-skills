@@ -1,31 +1,31 @@
 # cyclops-skills
 
-Kumpulan skill untuk AI agent (Hermes) — bikin AI bisa bantu kerjaan Cyclops.
+Kumpulan skill untuk agen AI (Hermes) yang membantu pekerjaan Cyclops.
 
-## Cara pakai (gampang)
+## Cara Pemasangan
 
-1. Buka **AI lu** (Hermes — yang bisa jalanin perintah di komputer/server lu).
-2. **Copy-paste pesan ini** apa adanya:
+1. Buka agen AI Anda (Hermes) yang dapat menjalankan perintah.
+2. Salin dan kirimkan pesan berikut apa adanya:
 
-> Tolong install skill ini dulu ya:
+> Mohon pasang skill berikut:
 > https://raw.githubusercontent.com/nandooliauw/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
 
-3. Kalau AI-nya nanya konfirmasi (misal "install?"), jawab **ya**.
-4. Udah. Habis itu tinggal suruh AI-nya kerjaan biasa, dia bakal ngerti sendiri.
+3. Apabila agen meminta konfirmasi, jawab **ya**.
+4. Selesai. Setelah itu Anda dapat langsung meminta agen mengerjakan tugas seperti biasanya.
 
-## Daftar skill
+## Daftar Skill
 
-Ganti link di pesan di atas dengan salah satu link ini, sesuai yang lu butuh:
+Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuhan Anda:
 
-- **Cek upload job Error**
+- **Pemeriksaan upload job Error**
   `https://raw.githubusercontent.com/nandooliauw/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md`
-  Contoh pesan ke AI: *"Cek job Error di campaign 34288, upload-nya udah naik apa belum?"*
+  Contoh pesan: *"Periksa job Error pada campaign 34288 dan pastikan apakah upload-nya sudah tersedia."*
 
-- **Retry job Error (per job, pakai priority)**
+- **Retry job Error (per job dengan priority)**
   `https://raw.githubusercontent.com/nandooliauw/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md`
-  Contoh pesan ke AI: *"Lihatin semua job Error di campaign 34288 beserta alasannya."*
+  Contoh pesan: *"Tampilkan seluruh job Error pada campaign 34288 beserta alasannya."*
 
-## Perlu diingat
+## Catatan
 
-- Skill ini butuh AI-nya udah tersambung ke Cyclops. Kalau belum, AI-nya bakal bilang sendiri.
-- Lu nggak perlu ngerti isi file di repo ini — biarin AI yang baca.
+- Skill ini memerlukan agen AI yang sudah terhubung dengan Cyclops. Jika belum, agen akan memberitahukan Anda.
+- Anda tidak perlu memahami isi berkas pada repositori ini; agen akan membacanya sendiri.

@@ -4,20 +4,32 @@ Cyclops skills for Hermes Agent, shared by [@nandooliauw](https://github.com/nan
 
 ## Install
 
-Option A — add this repo as a skill source (tap):
+**One line — paste this to your Hermes agent:**
 
-```bash
-hermes skills tap add nandooliauw/cyclops-skills
-hermes skills install nandooliauw/cyclops-skills/cyclops-upload-check
-```
+> Install this Hermes skill: https://raw.githubusercontent.com/nandooliauw/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
 
-Option B — install straight from the raw file:
+Or run it yourself:
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/nandooliauw/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
 ```
 
-Option C — manual: copy `skills/<name>/SKILL.md` into `~/.hermes/skills/<name>/`.
+No GitHub token needed (plain `raw.githubusercontent.com` download; the skill is scanned on install).
+
+### Other ways
+
+- **Identifier** (via the skills.sh index) — needs `GITHUB_TOKEN` in `.env` or `gh auth login`, otherwise unauthenticated calls hit GitHub's 60 requests/hour limit:
+  ```bash
+  hermes skills install nandooliauw/cyclops-skills/cyclops-upload-check
+  ```
+- **Add this repo as a skill source, then install by name:**
+  ```bash
+  hermes skills tap add nandooliauw/cyclops-skills
+  hermes skills install nandooliauw/cyclops-skills/cyclops-upload-check
+  ```
+- **Manual:** copy `skills/<name>/SKILL.md` into `~/.hermes/skills/<name>/`.
+
+> `hermes skills install https://github.com/nandooliauw/cyclops-skills` (plain repo URL) is **not** supported — Hermes wants a SKILL.md URL or an identifier. An agent given the repo URL can open `skills/` and pick the SKILL.md itself.
 
 ## Skills
 

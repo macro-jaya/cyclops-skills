@@ -25,6 +25,10 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md
   Contoh pesan: *"Retry job Error berikut: campaign id 34288, tanggal job 30 Desember 2026, reason post url not found, priority 2."*
 
+- Report harian job
+  https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-daily-report/SKILL.md
+  Contoh pesan: *"Report daily 29 Desember 2026."*
+
 ## Catatan
 
 - Skill ini memerlukan agen AI yang sudah terhubung dengan Cyclops. Jika belum, agen akan memberitahukan Anda.

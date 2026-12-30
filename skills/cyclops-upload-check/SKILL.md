@@ -32,15 +32,17 @@ Use when the user asks to pull Cyclops jobs with status `Error` and verify wheth
 
 ## Step 1 — Ambil job Error
 
+- **Default reason error** kalau user tidak menyebut reason lain: **PostUrl not found, trouble signal, slow internet, low internet, connection trouble, bad signal, Service restarted/stopped**.
+- Cocokkan reason **case-insensitive saja** (hanya normalisasi capitalize); **susunan huruf/ejaan harus sama** — jangan ganti sinonim atau memetakan `trouble signal` / `bad signal` ke reason lain seperti `low signal`, `no signal`, atau `signal not found`. Jangan hanya filter `PostUrl not found` kalau user minta default set di atas.
 - Pull jobs by date + platform via MCP, filter `status.status == "Error"`.
-- For a known campaign: `list_campaign_executed_jobs(id=..., error_reason="PostUrl not found", per_page=100)`; paginate while `paginate.pages > paginate.page`. For cross-campaign/date+platform pulls: `mongo_find` read-only on `jobs` + `jobstatus` (join by jobid).
+- For a known campaign: `list_campaign_executed_jobs(id=..., error_reason=<reason>, per_page=100)` untuk **setiap reason** yang cocok; paginate while `paginate.pages > paginate.page`. For cross-campaign/date+platform pulls: `mongo_find` read-only on `jobs` + `jobstatus` (join by jobid).
 - Job `Error` selalu punya `status.detail.posturl` kosong → upload **wajib** dicek manual.
 - Field penting: `_id` (job id), `channel.name` (akun), `detail.text` (caption), `detail.other` (judul/varian), `detail.profile_url` (link profil), `status.detail.error`, `status.detail.exec_time`.
 - **Jangan dump baris mentah** — record memuat kredensial (email, otp_key, dll). Tampilkan hanya field aman yang dibutuhkan.
 
 ## Step 2 — Cek upload (read-only)
 
-- Buka `detail.profile_url` di browser. Tersedia 5 MCP desktop: **desktop-200, desktop-204, desktop-205, desktop-136, desktop-137**. **Satu platform satu server** — jangan pakai server yang sama untuk dua platform berbeda dalam satu run. Mapping default yang dipakai: **Twitter → desktop-200, Instagram → desktop-204, TikTok → desktop-205, Facebook → desktop-136, YouTube → desktop-137** (boleh diacak/ditukar antar run asalkan tetap 1 platform = 1 server). Beri **jeda 5 detik antar akun**.
+- Buka `detail.profile_url` di browser. Tersedia 5 MCP desktop dengan mapping **TETAP** (jangan diacak/ditukar): **Twitter → desktop-200, Instagram → desktop-204, TikTok → desktop-205, Facebook → desktop-136, YouTube → desktop-137**. **Satu platform satu server** — jangan pakai server yang sama untuk dua platform berbeda. Beri **jeda 5 detik antar akun**.
 - **X/Twitter**: buka profil via browser, baca daftar post terbaru dan link `/status/`; cocokkan caption. Berhasil tanpa login.
 - **Facebook**: timeline profil tanpa login sering tidak tampil (muncul "Log in"). Workaround: buka profil, ambil link `photo/?fbid=...&set=pb.` dari grid foto, fetch/cek halaman foto tersebut untuk mencari caption `detail.text`. Kalau cocok, buka halaman foto dan ambil link anchor `/posts/` sebagai post URL. Jangan update kalau hanya ketemu foto tanpa URL post.
 - **TikTok**: halaman profil bisa menampilkan "Something went wrong"; klik tombol **Refresh** dan tunggu ~10 detik. Kalau setelah Refresh muncul **captcha** (mis. "Drag the slider to fit the puzzle"), **STOP** sesuai Stop Condition — jangan coba solve/wait captcha, laporkan dan hentikan batch. Daftar post ada di link `/video/` **dan** `/photo/` — untuk `post-media` gambar, post TikTok biasanya berupa `/photo/<id>`, bukan `/video/<id>`. Buka halaman `/photo/` atau `/video/` untuk membaca caption dan cocokkan; jangan hanya fetch HTML halaman `/photo/` karena datanya di-render client-side.

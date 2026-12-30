@@ -23,7 +23,7 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
 
 - Retry job Error (per job dengan priority)
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md
-  Contoh pesan: *"Retry job Error berikut: campaign/booster/mass report id 34288, tanggal job 30 Desember 2026, reason post url not found, priority 2."*
+  Contoh pesan: *"Retry job Error berikut: campaign id 34288, tanggal job 30 Desember 2026, reason post url not found, priority 2."*
 
 ## Catatan
 

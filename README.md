@@ -36,6 +36,7 @@ No GitHub token needed (plain `raw.githubusercontent.com` download; the skill is
 | Skill | What it does | Needs |
 | --- | --- | --- |
 | [`cyclops-upload-check`](skills/cyclops-upload-check/SKILL.md) | Check Cyclops `Error` jobs: verify in a browser whether the post actually went up on the account profile, then fill the post URL. Read-only by default; stops the batch on captcha / login wall. | Cyclops MCP servers (`cyclops-be-mcp`, `cyclops-mongo-mcp`) and a browser tool. Those servers are private infrastructure — the skill documents the procedure, it does not ship them. |
+| [`cyclops-retry-job`](skills/cyclops-retry-job/SKILL.md) | List Cyclops `Error` jobs with their reasons, then retry them **per job** with priority 0–4 (`retry_campaign_job`). Asks for the five missing parameters instead of guessing; verifies by read-back. | Same Cyclops MCP servers (`cyclops-be-mcp`, `cyclops-mongo-mcp`). |
 
 ## Notes
 

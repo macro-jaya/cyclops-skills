@@ -11,7 +11,15 @@ Kumpulan skill untuk agen AI yang membantu pekerjaan Cyclops.
 > https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
 
 3. Apabila agen meminta konfirmasi, jawab ya.
-4. Selesai. Setelah itu Anda dapat langsung meminta agen mengerjakan tugas seperti biasanya.
+4. Selesai.
+
+## Cara Pemakaian
+
+Setelah terpasang, panggil skill dengan mengetik garis miring (/) diikuti nama skill dan detailnya, contoh:
+
+/cyclops-retry-job campaign 34288, priority 2, tanggal job 30 Desember 2026, reason post url not found
+
+Apabila ada detail yang belum disebutkan, agen akan menanyakannya.
 
 ## Daftar Skill
 
@@ -19,15 +27,15 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
 
 - Pemeriksaan upload job Error
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
-  Contoh pesan: *"Periksa job Error pada campaign 34288 dan pastikan apakah upload-nya sudah tersedia."*
+  Contoh pemakaian: /cyclops-upload-check cek upload campaign 34288
 
 - Retry job Error (per job dengan priority)
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md
-  Contoh pesan: *"Retry job Error berikut: campaign id 34288, tanggal job 30 Desember 2026, reason post url not found, priority 2."*
+  Contoh pemakaian: /cyclops-retry-job campaign 34288, priority 2, tanggal job 30 Desember 2026, reason post url not found
 
 - Report harian job
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-daily-report/SKILL.md
-  Contoh pesan: *"Report daily 29 Desember 2026."*
+  Contoh pemakaian: /cyclops-daily-report 29 Desember 2026
 
 ## Catatan
 

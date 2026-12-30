@@ -23,7 +23,7 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
 
 - Retry job Error (per job dengan priority)
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md
-  Contoh pesan: *"Retry job Error berikut: campaign 34288, job id 6b34ad2f17c8a2be41056944, tanggal job 30 Desember 2026, reason 'Orchestrator error: RPC server not started!', priority 2."*
+  Contoh pesan: *"Retry job Error berikut: campaign/booster/mass report id 34288, job id [id job], tanggal job [tanggal], reason [alasan error], priority [0-4]."*
 
 ## Catatan
 

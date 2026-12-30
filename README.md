@@ -27,15 +27,15 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
 
 - Pemeriksaan upload job Error
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-upload-check/SKILL.md
-  Contoh pemakaian: /cyclops-upload-check cek upload campaign 34288
+  Contoh chat ke agen AI: "/cyclops-upload-check cek upload campaign 34288"
 
 - Retry job Error (per job dengan priority)
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-retry-job/SKILL.md
-  Contoh pemakaian: /cyclops-retry-job campaign 34288, priority 2, tanggal job 30 Desember 2026, reason post url not found
+  Contoh chat ke agen AI: "/cyclops-retry-job campaign 34288, priority 2, tanggal job 30 Desember 2026, reason post url not found"
 
 - Report harian job
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-daily-report/SKILL.md
-  Contoh pemakaian: /cyclops-daily-report 29 Desember 2026
+  Contoh chat ke agen AI: "/cyclops-daily-report 29 Desember 2026"
 
 ## Catatan
 

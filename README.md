@@ -19,8 +19,6 @@ Setelah terpasang, panggil skill dengan mengetik garis miring (/) diikuti nama s
 
 /cyclops-retry-job campaign 34288, priority 2, tanggal job 30 Desember 2026, reason post url not found
 
-Apabila ada detail yang belum disebutkan, agen akan menanyakannya.
-
 ## Daftar Skill
 
 Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuhan Anda:

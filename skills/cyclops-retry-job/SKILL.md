@@ -26,7 +26,8 @@ Use when the user asks to list all Cyclops Error jobs with their error reasons f
   4. **Error reason**: reason apa saja yang mau di-retry (sebutkan reason kanonik, atau konfirmasi kalau user memang minta semua reason)
   5. **Priority**: angka 0-4
 - Jangan menganggap "semua error" = semua reason kalau user belum menyebut reason; tanyakan dulu. Jangan memakai priority campaign/job sebagai default tanpa persetujuan user. Jangan pakai tanggal hari ini secara otomatis.
-- **Per job, bukan per campaign.** Pakai `retry_campaign_job(id=<campaign_id>, job_id=<job _id>, priority=<0-4>)`. Jangan pakai `retry_campaign_failed_jobs` / `retry_campaign_queue_jobs` kalau user minta retry per job.
+- **User cukup memberikan id target (campaign/booster/mass report), bukan job id.** Ambil `job_id` dari hasil `list_campaign_executed_jobs` (mis. `_id`) setelah filter error reason/tanggal; lalu retry per job memakai `job_id` tersebut. Jangan minta user menebak/menghafal job id kalau daftar job bisa diambil.
+- **Per job, bukan per campaign.** Pakai `retry_campaign_job(id=<campaign_id>, job_id=<job _id>, priority=<0-4>)`; `id` di sini adalah id campaign/booster/mass report, `job_id` adalah `_id` job dari job list. Jangan pakai `retry_campaign_failed_jobs` / `retry_campaign_queue_jobs` kalau user minta retry per job.
 - **Priority valid 0-4.** Validasi angka; jangan kirim di luar rentang itu.
 - `execution_time` opsional, format `YYYY-MM-DD HH:mm:ss`; kalau tidak perlu, omit agar memakai nilai yang ada.
 - User dan laporan berbahasa Indonesia.

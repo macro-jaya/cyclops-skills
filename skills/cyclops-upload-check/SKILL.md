@@ -25,11 +25,11 @@ Use when the user asks to pull Cyclops jobs with status `Error` and verify wheth
 
 ## Stop Condition (captcha / login wall / bot block)
 
-- Kalau di tengah batch muncul **captcha**, halaman minta **login**, atau bot wall yang menghalangi pengecekan: **STOP** pengecekan saat itu juga. Jangan coba solve captcha, jangan login, jangan lanjut ke akun berikutnya, jangan ulang-ulang refresh untuk menembus blokir.
-- **Hentikan proses scan platform itu saat itu juga** (terminate/kill worker atau loop scan untuk platform tersebut; jangan biarkan proses lanjut di background). Catat akun ke berapa yang kena dan **server desktop yang dipakai** (mis. TikTok → `desktop-205`, Twitter → `desktop-200`).
-- **Kirim notifikasi stop ke user SEGERA saat itu juga** — jangan menunggu platform/worker lain selesai. Kalau platform lain masih berjalan, biarkan lanjut di background dan kirim laporan akhirnya terpisah; user tidak boleh dibuat menunggu semua platform hanya untuk tahu satu platform kena captcha/login. Kalau UI/runner tidak mendukung partial message, jalankan tiap platform sebagai job terpisah (atau kirim progress per platform).
-- Laporkan ke user saat itu juga (jangan menunggu batch selesai): total target, jumlah yang sudah dicek, sisa yang belum dicek, hasil sementara (ketemu / tidak ketemu / gagal), **platform + server desktop tempat gagal** (contoh: "TikTok gagal di desktop-205"), akun yang memicu, dan alasan stop (captcha/login). Contoh: "117 TikTok — 1 dicek gagal captcha di desktop-205 (akun dilah_shafa), 116 belum dicek; proses TikTok dihentikan."
-- Akun yang kena captcha/login dicatat sebagai **pengecekan gagal**; akun yang belum sempat dicek dicatat sebagai **belum dicek** (jangan dianggap tidak ketemu).
+- Kalau di tengah batch muncul **captcha**, halaman minta **login**, atau bot wall yang menghalangi pengecekan: **STOP worker/server itu saat itu juga**. Jangan coba solve captcha, jangan login, jangan lanjut ke akun berikutnya di server tersebut, jangan ulang-ulang refresh untuk menembus blokir.
+- **Hentikan proses scan di server itu** (terminate/kill worker untuk server tersebut; jangan biarkan prosesnya lanjut di background). Worker di 4 server lain tetap lanjut mengecek job mereka. Catat akun yang kena dan **server desktop yang dipakai** (mis. gagal di `desktop-205`).
+- **Kirim notifikasi stop ke user SEGERA saat itu juga** — jangan menunggu worker/server lain selesai. Sebut server yang kena, akun pemicu, jumlah sudah dicek/sisa untuk worker itu. Kalau UI/runner tidak mendukung partial message, kirim progress per server/worker.
+- Laporkan: total target, jumlah sudah dicek, sisa belum dicek, hasil sementara (ketemu / tidak ketemu / gagal), **server desktop yang gagal**, akun pemicu, dan alasan stop (captcha/login).
+- Akun yang kena captcha/login dicatat sebagai **pengecekan gagal**; akun yang belum sempat dicek di server itu dicatat sebagai **belum dicek** (jangan dianggap tidak ketemu). Job yang belum dicek bisa dipindah ke server lain yang sehat kalau user mengizinkan/instruksi batch paralel memungkinkan; kalau tidak, biarkan belum dicek dan laporkan.
 - Kalau mode update sudah diizinkan, job yang sudah terkonfirmasi ketemu sebelum stop boleh diupdate; job yang belum dicek atau gagal dicek dibiarkan `Error`. Setelah report, tunggu instruksi user untuk lanjut.
 
 ## Step 1 — Ambil job Error
@@ -45,7 +45,7 @@ Use when the user asks to pull Cyclops jobs with status `Error` and verify wheth
 
 ## Step 2 — Cek upload (read-only)
 
-- Buka `detail.profile_url` di browser. Tersedia 5 MCP desktop dengan mapping **TETAP** (jangan diacak/ditukar): **Twitter → desktop-200, Instagram → desktop-204, TikTok → desktop-205, Facebook → desktop-136, YouTube → desktop-137**. **Satu platform satu server** — jangan pakai server yang sama untuk dua platform berbeda. Beri **jeda 5 detik antar akun**.
+- **Pakai 5 MCP desktop sekaligus (desktop-200, desktop-204, desktop-205, desktop-136, desktop-137) — semua bisa dipakai untuk semua platform, tidak ada mapping tetap 1 platform = 1 server.** Bagi daftar job ke 5 worker/server (round-robin atau bagi rata) dan jalankan paralel supaya selesai cepat; tiap worker tetap beri **jeda 5 detik antar akun**. Satu job cukup dicek oleh satu worker.
 - **X/Twitter**: buka profil via browser, baca daftar post terbaru dan link `/status/`; cocokkan caption. Berhasil tanpa login.
 - **Facebook**: timeline profil tanpa login sering tidak tampil (muncul "Log in"). Workaround: buka profil, ambil link `photo/?fbid=...&set=pb.` dari grid foto, fetch/cek halaman foto tersebut untuk mencari caption `detail.text`. Kalau cocok, buka halaman foto dan ambil link anchor `/posts/` sebagai post URL. Jangan update kalau hanya ketemu foto tanpa URL post.
 - **TikTok**: halaman profil bisa menampilkan "Something went wrong"; klik tombol **Refresh** dan tunggu ~10 detik. Kalau setelah Refresh muncul **captcha** (mis. "Drag the slider to fit the puzzle"), **STOP** sesuai Stop Condition — jangan coba solve/wait captcha, laporkan dan hentikan batch. Daftar post ada di link `/video/` **dan** `/photo/` — untuk `post-media` gambar, post TikTok biasanya berupa `/photo/<id>`, bukan `/video/<id>`. Buka halaman `/photo/` atau `/video/` untuk membaca caption dan cocokkan; jangan hanya fetch HTML halaman `/photo/` karena datanya di-render client-side.
@@ -74,7 +74,7 @@ Use when the user asks to pull Cyclops jobs with status `Error` and verify wheth
 
 ## Report Shape
 
-1. Total job Error yang dicek per tanggal/platform, plus **server desktop yang dipakai per platform** (dari mapping tetap).
+1. Total job Error yang dicek per tanggal/platform, plus **server desktop yang dipakai tiap worker/job** (bisa lebih dari satu server untuk satu platform).
 2. Ringkasan: ketemu / tidak ketemu / pengecekan gagal / belum dicek (kalau stop di tengah batch).
 3. Tabel aman: job id, platform, channel, username, hasil, URL post (jika ada). Sertakan daftar/file terpisah untuk semua job yang sudah ketemu post_url (job_id, platform, username, post_url, status update).
 4. Kalau boleh update: jumlah yang diupdate + verifikasi read-back. Kalau mode read-only: minta izin sebelum update.

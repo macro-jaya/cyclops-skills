@@ -35,6 +35,10 @@ Ganti tautan pada pesan di atas dengan salah satu tautan berikut, sesuai kebutuh
   https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-daily-report/SKILL.md
   Contoh chat ke agen AI: "/cyclops-daily-report 29 Desember 2026"
 
+- Report gambar (chart monitoring)
+  https://raw.githubusercontent.com/macro-jaya/cyclops-skills/main/skills/cyclops-image-report/SKILL.md
+  Contoh chat ke agen AI: "/cyclops-image-report report gambar 30 Desember 2026"
+
 ## Catatan
 
 - Skill ini memerlukan agen AI yang sudah terhubung dengan Cyclops. Jika belum, agen akan memberitahukan Anda.
